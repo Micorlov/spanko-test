@@ -9,8 +9,8 @@ button,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--pressed);outline-offset:2px}
 canvas:focus{outline:none}
-.phone{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+/* app.js measures --height: on an iPhone the browser bars can cover the end of the page. */
+.phone{position:fixed;top:0;left:0;right:0;height:var(--height,100dvh);display:flex;flex-direction:column;background:#fff}
 header{flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding-inline:16px 6px;border-bottom:1px solid var(--line);font-size:16px;color:var(--soft)}
 #report-open{height:44px;padding:0 12px;border:0;background:none;font-weight:700;color:var(--blue)}
 main{position:relative;flex:1;min-height:0}
@@ -22,7 +22,8 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;background
 .note{font-size:15px;color:var(--soft);max-width:42ch}
 #loading .note{max-width:34ch}
 #reload,.actions button{min-height:50px;padding:0 20px;border-radius:14px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-weight:700}
-dialog{width:min(430px,100%);max-width:100%;max-height:100%;margin:auto auto 0;border:0;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));color:inherit;overflow:auto}
+dialog[open]{display:flex;align-items:flex-end;position:fixed;top:0;left:0;right:0;bottom:auto;width:min(430px,100%);max-width:none;height:var(--height,100dvh);max-height:none;margin:0 auto;padding:0;border:0;background:none;color:inherit}
+#report-form{width:100%;max-height:100%;overflow:auto;padding:22px 20px 20px;border-radius:22px 22px 0 0;background:#fff}
 dialog::backdrop{background:#19191980}
 .title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 #report h1{font-size:24px}
@@ -39,8 +40,9 @@ dialog::backdrop{background:#19191980}
 #report .actions [type=submit]{background:var(--blue);color:#fff}
 @media (min-width:600px) and (min-height:600px){
   body{background:var(--tint)}
-  .phone{inset:auto;top:50%;left:50%;translate:-50% -50%;width:410px;height:min(900px,100% - 32px);border-radius:28px;overflow:hidden;box-shadow:0 8px 40px #213f7930}
-  dialog{margin:auto;border-radius:22px}
+  .phone{top:50%;left:50%;right:auto;translate:-50% -50%;width:410px;height:min(900px,100% - 32px);border-radius:28px;overflow:hidden;box-shadow:0 8px 40px #213f7930}
+  dialog[open]{align-items:center}
+  #report-form{border-radius:22px}
 }
 @media (prefers-reduced-motion:reduce){#bar i{transition:none}}
 /* The typing bar that Unity adds above a phone's keyboard. */

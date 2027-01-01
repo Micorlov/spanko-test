@@ -4,6 +4,24 @@
   const errors = [];
   let page = 'טעינה', canGoBack = false, backAsked = false, guarded = false;
 
+  // The part of the page that is really visible. Browsers on iPhone do not
+  // always say when their bars change, so it is also checked on a timer.
+  let height = 0;
+  function measure() {
+    if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return; // The keyboard is open.
+    const view = window.visualViewport;
+    const seen = Math.floor(Math.min(innerHeight, document.documentElement.clientHeight, view ? view.height * view.scale : Infinity));
+    if (seen < 200 || seen === height) return;
+    height = seen;
+    document.documentElement.style.setProperty('--height', seen + 'px');
+    scrollTo(0, 0);
+  }
+  measure();
+  addEventListener('resize', measure);
+  addEventListener('orientationchange', measure);
+  if (window.visualViewport) visualViewport.addEventListener('resize', measure);
+  setInterval(measure, 500);
+
   function remember(text) {
     text = String(text).slice(0, 300);
     if (!errors.includes(text)) errors.push(text);
@@ -74,7 +92,7 @@
     const text = what.value.trim();
     if (!text) { say('כתבו מה קרה', 'bad'); what.focus(); return ''; }
     return ['דיווח על ספנקו', '', text, '', 'מסך: ' + reported,
-      'טלפון: ' + navigator.userAgent, 'גודל: ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio,
+      'טלפון: ' + navigator.userAgent, 'גודל: ' + innerWidth + 'x' + height + ' מתוך ' + innerHeight + ' @' + devicePixelRatio,
       'גרסה: ' + build.config.dataUrl.slice(6, 14), ...errors.map(e => 'שגיאה: ' + e)].join('\n');
   }
   $('report-open').onclick = () => { reported = page; say(''); dialog.showModal(); };
