@@ -1,0 +1,49 @@
+@font-face{font-family:Assistant;src:url(assistant-hebrew.woff2) format("woff2");font-display:swap;font-weight:200 800;unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:Assistant;src:url(assistant-latin.woff2) format("woff2");font-display:swap;font-weight:200 800;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+:root{--blue:#1d5cd6;--pressed:#2049a1;--tint:#f2f6ff;--ink:#191919;--soft:#516178;--line:#e6e6e6;--error:#c92418;--ok:#066e63}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:500 17px/1.35 Assistant,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-text-size-adjust:100%}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--pressed);outline-offset:2px}
+canvas:focus{outline:none}
+.phone{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding-inline:16px 6px;border-bottom:1px solid var(--line);font-size:16px;color:var(--soft)}
+#report-open{height:44px;padding:0 12px;border:0;background:none;font-weight:700;color:var(--blue)}
+main{position:relative;flex:1;min-height:0}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;background:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center;background:#fff}
+#loading img{height:auto}
+#bar{width:200px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:12px}
+#bar i{display:block;height:100%;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .2s}
+.note{font-size:15px;color:var(--soft);max-width:42ch}
+#loading .note{max-width:34ch}
+#reload,.actions button{min-height:50px;padding:0 20px;border-radius:14px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-weight:700}
+dialog{width:min(430px,100%);max-width:100%;max-height:100%;margin:auto auto 0;border:0;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));color:inherit;overflow:auto}
+dialog::backdrop{background:#19191980}
+.title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#report h1{font-size:24px}
+#report-close{min-height:44px;padding-inline:12px 0;border:0;background:none;color:var(--blue);font-weight:700}
+#report label{display:block;font-weight:700;margin-bottom:6px}
+#report textarea{display:block;width:100%;padding:12px 14px;border:1px solid var(--blue);border-radius:14px;background:var(--tint);margin-bottom:14px;resize:none}
+#report ::placeholder{color:var(--soft);opacity:1}
+#report-state{min-height:24px;margin:10px 0;font-weight:700}
+#report-state.bad{color:var(--error)}
+#report-state.good{color:var(--ok)}
+.actions{display:flex;gap:10px}
+.actions button{flex:1;padding:0 12px;white-space:nowrap}
+.actions [type=submit]{flex:2}
+#report .actions [type=submit]{background:var(--blue);color:#fff}
+@media (min-width:600px) and (min-height:600px){
+  body{background:var(--tint)}
+  .phone{inset:auto;top:50%;left:50%;translate:-50% -50%;width:410px;height:min(900px,100% - 32px);border-radius:28px;overflow:hidden;box-shadow:0 8px 40px #213f7930}
+  dialog{margin:auto;border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){#bar i{transition:none}}
+/* The typing bar that Unity adds above a phone's keyboard. */
+body>div:has(>input[spellcheck]){border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-bottom:env(safe-area-inset-bottom)!important}
+body>div>input[spellcheck]{width:100%!important;height:50px;padding-block:0!important;padding-inline:16px 90px!important;font:500 19px Assistant,Arial,sans-serif;direction:rtl}
+body>div>input[spellcheck]+button{inset:0 auto 0 0!important;height:50px!important;font-weight:700;color:var(--blue)}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>ספנקו, גרסת בדיקה</title>
+<link rel="icon" href="TemplateData/mark.svg">
+<link rel="apple-touch-icon" href="TemplateData/icon.png">
+<link rel="stylesheet" href="TemplateData/style.css">
+</head>
+<body>
+<div class="phone">
+  <header>
+    <p>גרסת בדיקה</p>
+    <button id="report-open" type="button">דיווח על בעיה</button>
+  </header>
+  <main>
+    <canvas id="unity-canvas" tabindex="0" aria-label="ספנקו"></canvas>
+    <section id="loading">
+      <img src="TemplateData/wordmark.png" alt="spanko" width="200">
+      <div id="bar" role="progressbar" aria-label="טעינת האפליקציה" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <p id="loading-text">טוענים את האפליקציה…</p>
+      <p class="note">מפת האוטובוסים החיה, היומן וההתראות עובדים רק באפליקציה המותקנת.</p>
+      <button id="reload" type="button" hidden>ניסיון נוסף</button>
+    </section>
+  </main>
+</div>
+
+<dialog id="report" aria-labelledby="report-title">
+  <form id="report-form" method="dialog" novalidate>
+    <div class="title"><h1 id="report-title">דיווח על בעיה</h1><button id="report-close" type="button">סגירה</button></div>
+    <label for="what">מה קרה?</label>
+    <textarea id="what" autofocus rows="5" required maxlength="3000" placeholder="מה עשית, מה ציפית שיקרה ומה קרה בפועל"></textarea>
+    <p class="note">הדיווח ייפתח ב־WhatsApp, ושם בוחרים למי לשלוח. אפשר לצרף שם צילום מסך. נוסיף לו את המסך שבו היית ואת סוג הטלפון, בלי המיקום שלך.</p>
+    <p id="report-state" role="status"></p>
+    <div class="actions">
+      <button id="report-send" type="submit">המשך ל־WhatsApp</button>
+      <button id="report-copy" type="button">העתקה</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  window.spankoBuild = {
+    loader: "Build/3159ad0bc5045b13f2c9db3a066ce1a6.loader.js",
+    config: {
+      dataUrl: "Build/9c77874f0f0a51a3fda0c9cb10e5a502.data.unityweb",
+      frameworkUrl: "Build/313ea79f6337298139bf3a5f65bccdbe.framework.js.unityweb",
+      codeUrl: "Build/2b42cf19e85db2663909324b2ff72490.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Spanko",
+      productName: "Spanko",
+      autoSyncPersistentDataPath: true,
+      productVersion: "1.0"
+    }
+  };
+</script>
+<script src="TemplateData/app.js"></script>
+</body>
+</html>
